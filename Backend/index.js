@@ -1,6 +1,7 @@
-const app = require('./app');
-const { PORT } = require('./config');
-const { pool } = require('./database');
+// index.js
+import app from './app.js';
+import { PORT } from './config.js';
+import { pool } from './database.js';
 
 async function main() {
   try {

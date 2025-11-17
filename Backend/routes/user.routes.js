@@ -1,9 +1,9 @@
 // backend/routes/user.routes.js
-const { Router } = require('express');
+import { Router } from 'express';
 const router = Router();
 
-const userController = require('../controllers/user.controller');
-const verifyToken = require('../middlewares/verifyToken');
+import userController from '../controllers/user.controller.js';
+import verifyToken from '../middlewares/verifyToken.js';
 
 router.use(verifyToken);
 
@@ -22,4 +22,4 @@ router.put('/:id', userController.updateUser);
 // DELETE /api/users/:id
 router.delete('/:id', userController.deleteUser);
 
-module.exports = router;
+export default router;

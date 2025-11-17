@@ -1,5 +1,3 @@
 // config.js
-module.exports = {
-  PORT: process.env.PORT || 3000,
-  SECRET_KEY: process.env.SECRET_KEY || 'secretkey'
-};
+export const PORT = process.env.PORT || 3000;
+export const SECRET_KEY = process.env.SECRET_KEY || 'secretkey';

@@ -1,5 +1,7 @@
 // middlewares/verifyToken.js
-const jwt = require('jsonwebtoken');
+import pkg from 'jsonwebtoken';
+
+const { verify } = pkg;
 
 const JWT_SECRET = 'your_jwt_secret';
 
@@ -10,11 +12,11 @@ const verifyToken = (req, res, next) => {
   }
 
   const token = authHeader.split(' ')[1];
-  jwt.verify(token, JWT_SECRET, (err, user) => {
+  verify(token, JWT_SECRET, (err, user) => {
     if (err) return res.status(403).json({ message: 'Token inválido' });
     req.user = user;
     next();
   });
 };
 
-module.exports = verifyToken;
+export default verifyToken;

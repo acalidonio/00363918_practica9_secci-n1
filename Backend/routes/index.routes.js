@@ -1,8 +1,8 @@
-const { Router } = require('express');
+import { Router } from 'express';
 const router = Router();
 
-const authRoutes = require('./auth.routes');
-const userRoutes = require('./user.routes');
+import authRoutes from './auth.routes.js';
+import userRoutes from './user.routes.js';
 
 // Rutas de autenticación (signup, signin) en /api/
 router.use('/api', authRoutes);
@@ -15,4 +15,4 @@ router.get('/', (req, res) => {
   res.json({ message: 'Bienvenido al API de usuarios' });
 });
 
-module.exports = router;
+export default router;

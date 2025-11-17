@@ -1,6 +1,6 @@
 // backend/controllers/user.controller.js
-const { pool } = require('../database');
-const bcrypt = require('bcrypt');
+import { pool } from '../database.js';
+import { genSalt, hash } from 'bcrypt';
 
 const userController = {};
 
@@ -37,8 +37,8 @@ userController.createUser = async (req, res) => {
 
   try {
     // Hashear la contraseña
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
+    const salt = await genSalt(10);
+    const hashedPassword = await hash(password, salt);
 
     const result = await pool.query(
       'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING id',
@@ -104,4 +104,4 @@ userController.deleteUser = async (req, res) => {
   }
 };
 
-module.exports = userController;
+export default userController;

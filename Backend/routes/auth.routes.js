@@ -1,9 +1,9 @@
 // backend/routes/auth.routes.js
-const { Router } = require('express');
+import { Router } from 'express';
 const router = Router();
 
-const authController = require('../controllers/auth.controller');
-const verifyToken = require('../middlewares/verifyToken');
+import authController from '../controllers/auth.controller.js';
+import verifyToken from '../middlewares/verifyToken.js';
 
 // POST /api/signup
 router.post('/signup', authController.signUp);
@@ -16,4 +16,4 @@ router.get('/protected', verifyToken, (req, res) => {
   res.json({ message: 'Ruta protegida', userId: req.userId });
 });
 
-module.exports = router;
+export default router;
